@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smile Line Dental Practice | Islamabad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Smile Line Dental Practice | Islamabad | Advanced Dental Care</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -449,10 +449,6 @@ footer{background:#040D18;padding:4.5rem 4vw 2rem;color:rgba(255,255,255,.32)}
       </div>
     </div>
   </div>
-
-  <svg class="hero-sep" viewBox="0 0 80 900" preserveAspectRatio="none" height="100%" fill="#fff" style="width:72px">
-    <path d="M80,0 Q0,450 80,900 L0,900 L0,0Z"/>
-  </svg>
 </section>
 
 <!-- MARQUEE -->
@@ -613,7 +609,6 @@ footer{background:#040D18;padding:4.5rem 4vw 2rem;color:rgba(255,255,255,.32)}
   <div class="team-grid">
     <div class="doc sr d1">
       <div class="doc-ph">
-        <div class="doc-ph::before"></div>
         <div class="doc-av">👨‍⚕️</div>
       </div>
       <div class="doc-body">
@@ -734,13 +729,13 @@ footer{background:#040D18;padding:4.5rem 4vw 2rem;color:rgba(255,255,255,.32)}
         <div class="form-h">Book an Appointment</div>
         <div class="form-s">We'll confirm within 1 hour · 24/7 emergency line available</div>
         <div class="f2">
-          <div class="field"><label>First Name</label><input type="text" placeholder="Ahmad"></div>
-          <div class="field"><label>Last Name</label><input type="text" placeholder="Khan"></div>
+          <div class="field"><label>First Name</label><input type="text" placeholder="Ahmad" id="firstName"></div>
+          <div class="field"><label>Last Name</label><input type="text" placeholder="Khan" id="lastName"></div>
         </div>
-        <div class="field"><label>Phone Number</label><input type="tel" placeholder="0300 0000000"></div>
+        <div class="field"><label>Phone Number</label><input type="tel" placeholder="0300 0000000" id="phoneNum"></div>
         <div class="field">
           <label>Service Required</label>
-          <select>
+          <select id="serviceSelect">
             <option value="">Select a service…</option>
             <option>Dental Implants</option>
             <option>Smile Makeover</option>
@@ -753,8 +748,8 @@ footer{background:#040D18;padding:4.5rem 4vw 2rem;color:rgba(255,255,255,.32)}
             <option>Emergency Dental Care</option>
           </select>
         </div>
-        <div class="field"><label>Message (Optional)</label><textarea placeholder="Any concerns, questions, or preferred appointment time?"></textarea></div>
-        <button class="sub-btn" onclick="submitForm(this)">
+        <div class="field"><label>Message (Optional)</label><textarea placeholder="Any concerns, questions, or preferred appointment time?" id="msgText"></textarea></div>
+        <button class="sub-btn" id="appointmentBtn">
           Confirm Appointment
           <svg viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8.5 4l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -823,11 +818,28 @@ function closeMob() { mobOpen = false; document.getElementById('mobMenu').classL
 const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { threshold: 0.1 })
 document.querySelectorAll('.sr, .sl, .sr2').forEach(el => io.observe(el))
 
-function submitForm(btn) {
-  btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5l3.5 3.5 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Appointment Confirmed!'
-  btn.style.background = '#1A8C6B'; btn.disabled = true
-  setTimeout(() => { btn.innerHTML = 'Confirm Appointment <svg viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8.5 4l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; btn.style.background = ''; btn.disabled = false }, 5000)
+const btn = document.getElementById('appointmentBtn');
+function submitFormHandler() {
+  const firstName = document.getElementById('firstName')?.value.trim() || '';
+  const lastName = document.getElementById('lastName')?.value.trim() || '';
+  const phone = document.getElementById('phoneNum')?.value.trim() || '';
+  if (!firstName || !lastName || !phone) {
+    alert('Please fill in your full name and phone number to confirm appointment.');
+    return;
+  }
+  btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5l3.5 3.5 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Appointment Confirmed!';
+  btn.style.background = '#1A8C6B'; btn.disabled = true;
+  setTimeout(() => { 
+    btn.innerHTML = 'Confirm Appointment <svg viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8.5 4l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; 
+    btn.style.background = ''; btn.disabled = false;
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value = '';
+    document.getElementById('phoneNum').value = '';
+    document.getElementById('serviceSelect').value = '';
+    document.getElementById('msgText').value = '';
+  }, 4000);
 }
+btn.addEventListener('click', submitFormHandler);
 </script>
 </body>
 </html>
